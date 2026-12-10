@@ -391,36 +391,38 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - $$mdi:mouse-scroll-wheel$$
   - $$mdi:mouse-right-click$$
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - $$mdi:mouse-right-click$$
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   - $$mdi:mouse-left-click$$
   - t: ▽
     type: trans
   - t: ▽
     type: trans
   - $$mdi:mouse-left-click$$
-  - $$mdi:mouse-right-click$$
-  - $$mdi:mouse-scroll-wheel$$
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -434,10 +436,8 @@ layers:
   - t: ▽
     type: trans
   - $$mdi:mouse-move-vertical$$
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
+  - $$mdi:mouse-scroll-wheel$$
+  - $$mdi:mouse-scroll-wheel$$
   - $$mdi:mouse-move-vertical$$
   - t: ▽
     type: trans

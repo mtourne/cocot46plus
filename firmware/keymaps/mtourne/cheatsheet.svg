@@ -200,6 +200,7 @@ text.hold { font-size: 10px; fill: #7a4fb5; }
 <g transform="translate(428, 73) rotate(10.0)" class="key keypos-4">
 <rect rx="6" ry="6" x="-40" y="-40" width="80" height="80" class="key"/>
 <text x="0" y="0" class="key tap">P</text>
+<use href="#mdi:mouse-right-click" xlink:href="#mdi:mouse-right-click" x="-38" y="-9" height="18" width="18.0" class="key left glyph mdi:mouse-right-click"/>
 <text x="-38" y="-38" class="key tl">Vol+</text>
 <text x="38" y="-38" class="key tr">$</text>
 </g>
@@ -221,6 +222,7 @@ text.hold { font-size: 10px; fill: #7a4fb5; }
 <g transform="translate(803, 73) rotate(-10.0)" class="key keypos-7">
 <rect rx="6" ry="6" x="-40" y="-40" width="80" height="80" class="key"/>
 <text x="0" y="0" class="key tap">G</text>
+<use href="#mdi:mouse-right-click" xlink:href="#mdi:mouse-right-click" x="-38" y="-9" height="18" width="18.0" class="key left glyph mdi:mouse-right-click"/>
 <text x="-38" y="-38" class="key tl">F7</text>
 <text x="38" y="-38" class="key tr">7</text>
 <text x="38" y="38" class="key br">Home</text>
@@ -265,7 +267,6 @@ text.hold { font-size: 10px; fill: #7a4fb5; }
 <g transform="translate(242, 141) rotate(10.0)" class="key keypos-14">
 <rect rx="6" ry="6" x="-40" y="-40" width="80" height="80" class="key"/>
 <text x="0" y="0" class="key tap">O</text>
-<use href="#mdi:mouse-scroll-wheel" xlink:href="#mdi:mouse-scroll-wheel" x="-38" y="-9" height="18" width="18.0" class="key left glyph mdi:mouse-scroll-wheel"/>
 <text x="-38" y="-38" class="key tl">QW</text>
 <text x="38" y="-38" class="key tr">\</text>
 <use href="#mdi:apple-keyboard-option" xlink:href="#mdi:apple-keyboard-option" x="-38" y="20" height="18" width="18.0" class="key bl glyph mdi:apple-keyboard-option"/>
@@ -273,7 +274,6 @@ text.hold { font-size: 10px; fill: #7a4fb5; }
 <g transform="translate(330, 135) rotate(10.0)" class="key keypos-15">
 <rect rx="6" ry="6" x="-40" y="-40" width="80" height="80" class="key"/>
 <text x="0" y="0" class="key tap">E</text>
-<use href="#mdi:mouse-right-click" xlink:href="#mdi:mouse-right-click" x="-38" y="-9" height="18" width="18.0" class="key left glyph mdi:mouse-right-click"/>
 <text x="-38" y="-38" class="key tl">Mac</text>
 <text x="38" y="-38" class="key tr">(</text>
 <use href="#mdi:apple-keyboard-command" xlink:href="#mdi:apple-keyboard-command" x="-38" y="20" height="18" width="18.0" class="key bl glyph mdi:apple-keyboard-command"/>
@@ -312,7 +312,6 @@ text.hold { font-size: 10px; fill: #7a4fb5; }
 <g transform="translate(902, 135) rotate(-10.0)" class="key keypos-20">
 <rect rx="6" ry="6" x="-40" y="-40" width="80" height="80" class="key"/>
 <text x="0" y="0" class="key tap">T</text>
-<use href="#mdi:mouse-right-click" xlink:href="#mdi:mouse-right-click" x="-38" y="-9" height="18" width="18.0" class="key left glyph mdi:mouse-right-click"/>
 <text x="-38" y="-38" class="key tl">F5</text>
 <text x="38" y="-38" class="key tr">5</text>
 <use href="#mdi:apple-keyboard-command" xlink:href="#mdi:apple-keyboard-command" x="-38" y="20" height="18" width="18.0" class="key bl glyph mdi:apple-keyboard-command"/>
@@ -321,7 +320,6 @@ text.hold { font-size: 10px; fill: #7a4fb5; }
 <g transform="translate(990, 141) rotate(-10.0)" class="key keypos-21">
 <rect rx="6" ry="6" x="-40" y="-40" width="80" height="80" class="key"/>
 <text x="0" y="0" class="key tap">N</text>
-<use href="#mdi:mouse-scroll-wheel" xlink:href="#mdi:mouse-scroll-wheel" x="-38" y="-9" height="18" width="18.0" class="key left glyph mdi:mouse-scroll-wheel"/>
 <text x="-38" y="-38" class="key tl">F6</text>
 <text x="38" y="-38" class="key tr">6</text>
 <use href="#mdi:apple-keyboard-option" xlink:href="#mdi:apple-keyboard-option" x="-38" y="20" height="18" width="18.0" class="key bl glyph mdi:apple-keyboard-option"/>
@@ -376,12 +374,14 @@ text.hold { font-size: 10px; fill: #7a4fb5; }
 <g transform="translate(481, 266) rotate(10.0)" class="key keypos-29">
 <rect rx="6" ry="6" x="-40" y="-40" width="80" height="80" class="key"/>
 <text x="0" y="0" class="key tap">X</text>
+<use href="#mdi:mouse-scroll-wheel" xlink:href="#mdi:mouse-scroll-wheel" x="-38" y="-9" height="18" width="18.0" class="key left glyph mdi:mouse-scroll-wheel"/>
 <text x="38" y="-38" class="key tr">|</text>
 <text x="38" y="38" class="key br">Undo</text>
 </g>
 <g transform="translate(750, 266) rotate(-10.0)" class="key keypos-30">
 <rect rx="6" ry="6" x="-40" y="-40" width="80" height="80" class="key"/>
 <text x="0" y="0" class="key tap">B</text>
+<use href="#mdi:mouse-scroll-wheel" xlink:href="#mdi:mouse-scroll-wheel" x="-38" y="-9" height="18" width="18.0" class="key left glyph mdi:mouse-scroll-wheel"/>
 <text x="38" y="0" class="key right">^</text>
 <text x="-38" y="-38" class="key tl"><tspan style="font-size: 64%">Scrl invert</tspan></text>
 <text x="38" y="-38" class="key tr">%</text>

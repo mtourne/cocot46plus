@@ -97,11 +97,13 @@ lost; use the Apple menu instead.
   where there is one (CPI 875, ROTATE +30, SCROLL SPEED 7, OS DVORAK, MAC).
 - **MOUSE:** turns on by itself while the ball moves, and stays on 1.2 s
   after the ball stops, or 300 ms after a left click (you are usually about
-  to type then). Mouse buttons on the
-  home row of both hands; hold K or M (index fingers, bottom row) to scroll.
-  For a modifier-click, hold Cmd (left pink thumb, or hold right Tab), Alt
-  (left purple thumb, or hold right Esc), or the outer Ctrl or Shift, then
-  click. Plain modifiers don't turn the MOUSE layer off.
+  to type then). All mouse keys are under the index fingers, on both
+  hands: left click on the home key (U / H), right click one up (P / G),
+  hold-to-scroll one down (K / M) and middle click on the inner bottom key
+  (X / B). The other home-row keys keep their modifiers, so ⌘C works right
+  after selecting text, and a modifier-click works with a home-row mod, the
+  thumb Cmd or Alt, or the outer Ctrl or Shift. Modifiers don't turn MOUSE
+  off.
 
 The OLED is kept light. Its lower half shows a large OS icon on the left, the
 layer (NAV, NUM, FUNC, MOUSE, or CAPS during Caps Word; empty on the base

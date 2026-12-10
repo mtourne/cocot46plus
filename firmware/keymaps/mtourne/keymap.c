@@ -183,15 +183,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                    _______, _______,     _______, _______, _______, _______
   ),
   // On while the trackball moves, off after a short pause or when you type.
-  // Mouse buttons sit where they are on NAV, mirrored on the right hand so
-  // either hand can click while the other rolls the ball (Mse 1 under the
-  // index finger). Hold-to-scroll is on the index fingers' bottom-row keys
-  // (K and M), a strong finger for a held key, and fits a board without an
-  // outer column. Everything else falls through.
+  // All mouse keys are under the index fingers, mirrored so either hand can
+  // click while the other rolls the ball: left click on the home key, right
+  // click one up, hold-to-scroll one down, middle click on the inner bottom
+  // key (the rarest letters, since a stray middle click can open or close a
+  // browser tab). The middle and ring fingers fall through to the home-row
+  // mods, so Cmd and Alt work on MOUSE (e.g. Cmd+C right after selecting).
   [_MOUSE] = LAYOUT(
-      _______, _______, _______, _______, _______, _______,              _______, _______, _______, _______, _______, _______,
-      _______, _______, MS_BTN3, MS_BTN2, MS_BTN1, _______,              _______, MS_BTN1, MS_BTN2, MS_BTN3, _______, _______,
-      _______, _______, _______, _______, CK_SCRL, _______,              _______, CK_SCRL, _______, _______, _______, _______,
+      _______, _______, _______, _______, MS_BTN2, _______,              _______, MS_BTN2, _______, _______, _______, _______,
+      _______, _______, _______, _______, MS_BTN1, _______,              _______, MS_BTN1, _______, _______, _______, _______,
+      _______, _______, _______, _______, CK_SCRL, MS_BTN3,              MS_BTN3, CK_SCRL, _______, _______, _______, _______,
                         _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______,
                                                    _______, _______,     _______, _______, _______, _______
   ),
