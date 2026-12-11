@@ -451,7 +451,63 @@ void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
     send_to_visualizer(record->event.key.row, record->event.key.col, record->event.pressed, get_highest_layer(layer_state));
 }
 
+// Esc as the right purple thumb taps it: Esc, or ` with Cmd held (⌘` cycles
+// windows) and ~ with Shift held, like Grave Escape. Ctrl held keeps it Esc,
+// so Ctrl+Shift+Esc still opens Task Manager on Windows.
+static void tap_grave_esc(void) {
+    uint8_t mods = get_mods();
+    tap_code(!(mods & MOD_MASK_CTRL) && (mods & (MOD_MASK_GUI | MOD_MASK_SHIFT)) ? KC_GRV : KC_ESC);
+}
+
+// Esc chord: , and . (matrix row 0, columns 2 and 3) pressed together on a
+// base layer give tap_grave_esc(). The first of the two is held back up to
+// CHORD_TERM; if its partner doesn't follow, it's typed as usual (as soon as
+// it's released, another key is pressed, or the time runs out). A small
+// stand-in for QMK's combo feature, which doesn't fit in flash.
+#define CHORD_TERM 30
+static uint16_t chord_kc    = KC_NO; // held-back key, KC_NO if none
+static uint8_t  chord_col   = 0;     // its column (2 or 3)
+static uint16_t chord_time  = 0;
+static uint8_t  chord_eaten = 0; // bit per column (2, 3): swallow its release
+
+static void chord_flush(void) {
+    if (chord_kc != KC_NO) {
+        tap_code16(chord_kc);
+        caps_word_off(); // , and . end Caps Word, as when typed normally
+        chord_eaten |= 1 << (chord_col - 2);
+        chord_kc = KC_NO;
+    }
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    uint8_t col       = record->event.key.col;
+    bool    chord_key = record->event.key.row == 0 && (col == 2 || col == 3);
+    if (chord_key && !record->event.pressed) {
+        if (chord_kc != KC_NO && chord_col == col) {
+            chord_flush(); // released before its partner came: type it now
+        }
+        if (chord_eaten & (1 << (col - 2))) {
+            chord_eaten &= ~(1 << (col - 2));
+            return false;
+        }
+    }
+    if (record->event.pressed) {
+        if (chord_key && !(layer_state & ((1 << _NAV) | (1 << _NUM) | (1 << _FUN)))) {
+            if (chord_kc != KC_NO && chord_col != col) {
+                chord_kc    = KC_NO;
+                chord_eaten = 3; // both keys' releases
+                tap_grave_esc();
+                return false;
+            }
+            chord_flush();
+            chord_kc   = keycode;
+            chord_col  = col;
+            chord_time = timer_read();
+            return false;
+        }
+        chord_flush(); // another key: type the held-back one first
+    }
+
     if (record->event.pressed && get_highest_layer(layer_state) == _FUN) {
         fun_key = keycode;
     }
@@ -512,16 +568,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         }
     }
 
-    // Operator keys: with Shift, send the partner instead (Shift released for it).
-    // Right purple thumb, tapped: Esc, or ` with Cmd held (⌘` cycles windows)
-    // and ~ with Shift held, like Grave Escape. Ctrl held keeps it Esc, so
-    // Ctrl+Shift+Esc still opens Task Manager on Windows.
+    // Right purple thumb, tapped: Esc (see tap_grave_esc).
     if (keycode == TH_ESC && record->tap.count && record->event.pressed) {
-        uint8_t mods = get_mods();
-        tap_code(!(mods & MOD_MASK_CTRL) && (mods & (MOD_MASK_GUI | MOD_MASK_SHIFT)) ? KC_GRV : KC_ESC);
+        tap_grave_esc();
         return false;
     }
 
+    // Operator keys: with Shift, send the partner instead (Shift released for it).
     if (keycode >= NP_STAR && keycode <= NP_DOT) {
         if (record->event.pressed) {
             uint8_t mods    = get_mods();
@@ -657,6 +710,9 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 // 60 s timeout; the trackball sensor dims itself when idle.)
 #define LED_IDLE_MS 60000 // same as the OLED
 void housekeeping_task_user(void) {
+    if (chord_kc != KC_NO && timer_elapsed(chord_time) > CHORD_TERM) {
+        chord_flush(); // the Esc chord's partner didn't come: type the key
+    }
     static bool asleep = false, were_on = false;
     bool        idle   = last_input_activity_elapsed() > LED_IDLE_MS;
     if (idle && !asleep) {

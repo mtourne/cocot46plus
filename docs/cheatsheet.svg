@@ -503,6 +503,10 @@ text.hold { font-size: 10px; fill: #7a4fb5; }
 <rect rx="6" ry="6" x="659" y="338" width="28" height="26" class="combo"/>
 <text x="673" y="351" class="combo tap">FUN</text>
 </g>
+<g class="combo combopos-2">
+<rect rx="6" ry="6" x="287" y="40" width="28" height="26" class="combo"/>
+<text x="301" y="53" class="combo tap">Esc</text>
+</g>
 </g>
 </g>
 <text x="30" y="667" class="colour-key" style="text-anchor: start" font-size="11"><tspan fill="#222">black: type</tspan> · <tspan fill="#888">grey: hold</tspan> · <tspan fill="#d0312d">red: NUM (hold green)</tspan> · <tspan fill="#2b4bd6">blue: NAV (hold yellow; the ball scrolls)</tspan> · <tspan fill="#2e8b2e">green: FUN (green + cyan)</tspan> · <tspan fill="#0a9396">cyan: MOUSE (ball)</tspan> · <tspan fill="#7a4fb5">purple: with ⌘/⇧</tspan></text>

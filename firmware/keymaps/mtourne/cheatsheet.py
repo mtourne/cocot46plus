@@ -155,6 +155,8 @@ def main(src, dst, info_src, info_dst, live_dst):
             # FUN: a green thumb mashed with the cyan mouse key next to it.
             {"p": [LEFT_GREEN, LEFT_CYAN], "k": "FUN", "l": [name]},
             {"p": [RIGHT_CYAN, RIGHT_GREEN], "k": "FUN", "l": [name]},
+            # Esc: , and . pressed together (top row, ring and middle fingers).
+            {"p": [2, 3], "k": "Esc", "l": [name]},
         ],
     }
     paint(out["layers"][name])

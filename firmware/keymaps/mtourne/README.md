@@ -56,6 +56,14 @@ lost; use the Apple menu instead.
   Caps Word: capitals until the end of the word (`MAX_SIZE`), shown as CAPS
   on the OLED.
 
+  Press `,` and `.` together (top row, ring and middle fingers) for Esc, a
+  closer Esc than the right thumb's. It types the same as the thumb's Esc:
+  `` ` `` with Cmd held (⌘` switches an app's windows; hold Cmd on T or the
+  pink thumb) and `~` with Shift. The first of the two keys waits up to
+  30 ms for its partner, so a comma or period reaches the screen up to
+  30 ms later. It only works on the base layer, and it's hand-written (QMK's
+  combo feature costs about 1.8 KB and doesn't fit).
+
   How a home-row key decides between letter and modifier:
   - Pressed within 200 ms of any other key (except a modifier), it is always
     the letter, so fast typing never triggers a modifier (QMK's Flow Tap).
@@ -188,7 +196,7 @@ you type, with every layer's legend on its key; `cheatsheet.py` lists the extra
 legends (⌘/⇧ tricks, knob turns) and `legend.py` the colour key under it. It
 uses `keymap-drawer` and `uv`.
 
-Flash space is tight on the ATmega32u4: about 530 bytes are left. Turning
+Flash space is tight on the ATmega32u4: under 20 bytes are left. Turning
 off one-shot keys, limiting the layer count to 8 and trimming the OLED font
 to the characters it draws made the room. If more is needed, the candidates
 are the trackball numbers on the OLED (about 560 bytes) or the whole OLED
